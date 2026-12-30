@@ -22,4 +22,30 @@ router.get('/:id', (req, res) => {
     return res.json(book)
 })
 
+router.post('/',(req,res)=>{
+    const id = books.length+1;
+    const {title, author, year} = req.body
+    if(!title || !author || !year) res.status(401).json("path missing")
+    return res.status(201).json({...req.body,id})
+})
+
+router.put('/:id',(req,res)=>{
+    const id = req.params.id
+    const book = books.find(b=>b.id == id)
+    if(!book) res.status(404).json('Book not found')
+    const {title, author, year} = req.body
+    book.title = title
+    book.author = author
+    book.year = year
+    return res.json(book)
+})
+
+router.delete('/:id',(req, res)=>{
+    const id = req.params.id
+    const book = books.find(b=>b.id == id)
+    if(!book) res.status(404).json('Book not found')
+    const newbook = books.filter(b=> b.id != id)
+    return res.json(newbook)
+})
+
 module.exports = router
